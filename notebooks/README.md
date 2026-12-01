@@ -1,0 +1,1 @@
+The authoritative, executed implementation is `src/pipeline.py`. The four stage files below are lightweight Jupyter-compatible wrappers for classroom navigation; they call the same modular pipeline rather than duplicating expensive Spark code.

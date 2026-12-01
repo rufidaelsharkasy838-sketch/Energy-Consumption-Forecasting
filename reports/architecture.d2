@@ -1,0 +1,35 @@
+direction: right
+raw: "UCI minute-level power\n2,075,259 rows" {
+  style.fill: "#0f2448"
+  style.stroke: "#55e7ff"
+}
+raw -> clean: "schema + nulls\nIQR + timestamp"
+clean: "PySpark DataFrame\ncleaned minute layer" {
+  style.fill: "#112d3b"
+  style.stroke: "#65e6a5"
+}
+clean -> agg: "groupBy / agg\nwindow / date_trunc"
+agg: "Hourly · Daily\nWeekly · Monthly" {
+  style.fill: "#27144f"
+  style.stroke: "#d58cff"
+}
+calendar: "France calendar\nsecond dataset" {
+  style.fill: "#432a16"
+  style.stroke: "#ffbf5a"
+}
+calendar -> clean: "Spark join on date"
+agg -> features: "lag + rolling\ncalendar features"
+features: "ML feature table\nchronological split" {
+  style.fill: "#0c3541"
+  style.stroke: "#61e7ff"
+}
+features -> models: "Spark MLlib\nLR · RF · GBT"
+models: "Evaluation\nRMSE · MAE · R² · MAPE" {
+  style.fill: "#3b173f"
+  style.stroke: "#e05dff"
+}
+models -> dashboard: "Parquet + CSV"
+dashboard: "Streamlit + Plotly\ncontrol center" {
+  style.fill: "#113c38"
+  style.stroke: "#72f4d5"
+}
